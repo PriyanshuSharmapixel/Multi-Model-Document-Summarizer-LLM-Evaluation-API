@@ -1,0 +1,22 @@
+services:
+  summarizer-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: multi-model-summarizer-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - HF_CACHE_DIR=/app/.cache/huggingface
+      - TRACE_DB_PATH=/app/logs/traces.db
+      - TRACE_JSONL_PATH=/app/logs/traces.jsonl
+    volumes:
+      - ./logs:/app/logs
+      - ./prompts:/app/prompts
+      - hf_cache:/app/.cache/huggingface
+    restart: unless-stopped
+
+volumes:
+  hf_cache:

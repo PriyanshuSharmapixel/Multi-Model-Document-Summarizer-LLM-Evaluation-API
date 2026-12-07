@@ -1,0 +1,20 @@
+[
+  {
+    "id": "doc-01-ec2-migration",
+    "title": "AWS EC2 Graviton Migration & Inference Latency Optimization",
+    "document": "In Q3 2026, the Core ML Platform team migrated the document processing microservice from x86_64 AWS EC2 c6i.2xlarge instances to containerized deployments backed by Docker Compose and optimized PyTorch worker pools. Before the migration, p95 summarization latency averaged 2,450 ms under 35 concurrent requests, and memory spikes during long-document tokenization triggered three OOM restarts per week. By introducing token-aware RecursiveCharacterTextSplitter chunking with a 1,800-character window and 200-character overlap, plus lazy-loaded Hugging Face model caching, p95 latency dropped by 41% to 1,440 ms while eliminating OOM crashes over a 60-day observation window. Furthermore, structured JSONL and SQLite prompt/response logging reduced mean time to diagnose hallucinated outputs from 45 minutes to under 6 minutes.",
+    "reference_summary": "The Core ML Platform team containerized its document processing service on AWS EC2 and added token-aware chunking, Hugging Face model caching, and structured prompt/response logging, cutting p95 latency by 41% to 1,440 ms, eliminating OOM restarts, and lowering error diagnosis time under 6 minutes."
+  },
+  {
+    "id": "doc-02-encoder-vs-llm",
+    "title": "Comparing Encoder-Decoder Models and Prompted LLMs for Enterprise Digests",
+    "document": "Enterprise knowledge teams increasingly weigh local Encoder-Decoder models such as BART and Flan-T5 against API-based large language models for internal report summarization. Local seq2seq models offer predictable per-token infrastructure costs, strict data residency inside private VPCs, and low variance on short news-style inputs, though they require explicit map-reduce chunking when documents exceed 1,024 tokens. Conversely, prompt-based LLMs orchestrated through LangChain adapt rapidly to audience, tone, and custom output formats via versioned prompt templates without retraining weights. However, prompted LLMs introduce variable API latency and require automated faithfulness checks—combining ROUGE overlap and LLM-as-a-judge rubrics—to prevent subtle extrapolations.",
+    "reference_summary": "Local BART and Flan-T5 encoder-decoder models provide predictable costs and VPC data privacy for summarization but need map-reduce chunking beyond 1,024 tokens, while LangChain-orchestrated LLM APIs flexibly adapt formats via versioned prompts yet require ROUGE and LLM-as-a-judge faithfulness checks."
+  },
+  {
+    "id": "doc-03-clinical-trial-notes",
+    "title": "Automated Synthesis of Multi-Site Clinical Trial Operational Reports",
+    "document": "A multi-center Phase II oncology study across 18 hospitals generated weekly 12-page operational reports covering patient enrollment velocity, protocol deviations, and cold-chain logistics alerts. Study coordinators struggled to extract urgent site bottlenecks from raw narrative logs within the Monday morning review window. Deploying a two-stage summarization pipeline reduced manual brief preparation from 4.5 hours to 22 minutes per week. Strict Pydantic schema validation enforced bounded summary lengths and rejected malformed JSON judge responses, while versioned prompts (v1 through v3) improved faithfulness scores from 3.6 to 4.7 out of 5.0 by prohibiting unsupported numerical extrapolation.",
+    "reference_summary": "A two-stage summarization pipeline across 18 Phase II trial sites cut weekly report prep from 4.5 hours to 22 minutes, using Pydantic validation and prompt iteration from v1 to v3 to raise faithfulness from 3.6 to 4.7 out of 5.0."
+  }
+]

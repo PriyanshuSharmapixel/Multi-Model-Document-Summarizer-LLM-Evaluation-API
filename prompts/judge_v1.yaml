@@ -1,0 +1,23 @@
+task: judge
+version: v1
+description: LLM-as-a-judge rubric scoring faithfulness, conciseness, and coherence.
+changelog: Initial rubric returning strict JSON scores (1-5) and diagnostic rationale.
+system_prompt: |
+  You are an impartial NLP evaluation judge. Evaluate a candidate summary against the source document.
+  Return ONLY valid JSON with keys: faithfulness (float 1-5), conciseness (float 1-5), coherence (float 1-5), rationale (string).
+user_template: |
+  Score the candidate summary on a 1.0 to 5.0 scale:
+  - faithfulness: Are all claims supported by the source document without hallucination?
+  - conciseness: Does it avoid fluff/repetition while capturing key points?
+  - coherence: Is it well-structured, grammatical, and readable?
+
+  Source Document:
+  {document}
+
+  Candidate Summary:
+  {candidate_summary}
+
+  Respond strictly in JSON format:
+  {{"faithfulness": <1-5>, "conciseness": <1-5>, "coherence": <1-5>, "rationale": "<brief explanation>"}}
+parameters:
+  scale: "1-5"

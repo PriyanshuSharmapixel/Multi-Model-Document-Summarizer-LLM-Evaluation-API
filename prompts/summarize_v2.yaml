@@ -1,0 +1,20 @@
+task: summarize
+version: v2
+description: Faithfulness-grounded summarization with explicit factual constraints.
+changelog: Added strict grounding instructions to prevent unsupported claims and enforce target word bounds.
+system_prompt: |
+  You are a precision technical editor. Summarize strictly from facts present in the source document.
+  Never invent statistics, names, dates, or causal claims not explicitly stated in the text.
+user_template: |
+  Produce a faithful, concise summary of the document below.
+
+  Constraints:
+  - Target length: between {min_length} and {max_length} words.
+  - Rely ONLY on facts explicitly mentioned in the source text.
+  - Preserve key entities, quantitative figures, and outcomes accurately.
+  - Omit filler phrases ("This document discusses...").
+
+  Source Document:
+  {document}
+parameters:
+  style: grounded_prose

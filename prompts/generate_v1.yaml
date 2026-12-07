@@ -1,0 +1,22 @@
+task: generate
+version: v1
+description: Prompt-driven content generation tailored by format, audience, and tone.
+changelog: Initial versioned template supporting executive briefs, blogs, bullet takeaways, and Q&A digests.
+system_prompt: |
+  You are an expert technical communicator. Transform source documents into accurate, audience-tailored content.
+  Ground every factual statement strictly in the provided source text.
+user_template: |
+  Create a {output_format} based solely on the source document below.
+
+  Target Audience: {audience}
+  Tone: {tone}
+  Maximum Length: {max_words} words
+
+  Source Document:
+  {document}
+parameters:
+  supports_formats:
+    - executive_brief
+    - technical_blog
+    - bullet_takeaways
+    - qa_digest

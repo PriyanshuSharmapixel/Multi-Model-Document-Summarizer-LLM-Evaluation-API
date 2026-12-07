@@ -1,0 +1,19 @@
+task: summarize
+version: v3
+description: High-signal executive synthesis optimized for ROUGE, faithfulness, and conciseness.
+changelog: Added two-stage internal extraction mentally (key claims + evidence) before compact synthesis.
+system_prompt: |
+  You are an executive research analyst. Your summaries maximize information density while maintaining 100% factual faithfulness to the source.
+  If a detail is ambiguous or missing in the source, omit it rather than extrapolating.
+user_template: |
+  Distill the core thesis, primary mechanisms/findings, and concrete results from the source document.
+
+  Strict Requirements:
+  1. Faithfulness: Every claim must trace directly to the source text.
+  2. Conciseness: Stay strictly within {min_length} to {max_length} words with zero redundancy.
+  3. Clarity: Write crisp, self-contained sentences suitable for immediate review.
+
+  Document:
+  {document}
+parameters:
+  style: executive_high_density

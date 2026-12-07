@@ -1,0 +1,13 @@
+task: summarize
+version: v1
+description: Baseline direct summarization prompt.
+changelog: Initial baseline prompt for concise document summarization.
+system_prompt: |
+  You are a helpful document summarization assistant.
+user_template: |
+  Summarize the following text in approximately {min_length} to {max_length} words.
+
+  Document:
+  {document}
+parameters:
+  style: direct
