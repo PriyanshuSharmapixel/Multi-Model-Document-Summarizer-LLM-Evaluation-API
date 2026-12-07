@@ -77,7 +77,7 @@ class MockLLMClient:
         return " ".join(selected) if selected else sentences[0]
 
     def invoke(self, system_prompt: str, user_prompt: str, max_words: int = 160) -> str:
-        if "Respond strictly in JSON format" in user_prompt or "faithfulness" in system_prompt.lower():
+        if "Respond strictly in JSON format" in user_prompt and "Candidate Summary:" in user_prompt:
             return self._mock_judge(user_prompt)
         if "Create a " in user_prompt and "Target Audience:" in user_prompt:
             return self._mock_content_generation(user_prompt, max_words)
